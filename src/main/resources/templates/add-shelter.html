@@ -1,0 +1,59 @@
+<!-- src/main/resources/templates/add-shelter.html -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add Shelter</title>
+  <link th:href="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css}" rel="stylesheet"/>
+</head>
+<body class="container py-4">
+<h1 class="mb-4">Add Shelter</h1>
+
+<!-- Important: enctype for file uploads -->
+<form th:action="@{/admin/add-shelter}" method="post" enctype="multipart/form-data">
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input class="form-control" type="text" name="name" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Location</label>
+    <select class="form-select" name="location" required>
+      <option value="" disabled selected>Select Location</option>
+      <option value="Dhanmondi">Dhanmondi</option>
+      <option value="Mirpur">Mirpur</option>
+      <option value="Khagan">Khagan</option>
+      <option value="DSC">DSC</option>
+      <option value="Changaon">Changaon</option>
+      <option value="DuttaPara">DuttaPara</option>
+      <option value="Akran">Akran</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Available Date</label>
+    <input class="form-control" type="date" name="availableDate" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Rent</label>
+    <input class="form-control" type="number" step="0.01" name="rent" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea class="form-control" name="description" rows="4"></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Photo</label>
+    <input class="form-control" type="file" name="photo" accept="image/*">
+  </div>
+
+  <button class="btn btn-success" type="submit">Save</button>
+  <a class="btn btn-secondary ms-2" th:href="@{/admin}">Back</a>
+</form>
+
+<script th:src="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us - DIU eduEntry</title>
+  <base th:href="@{/}" />
+  <link th:href="@{/css/style.css}" rel="stylesheet" />
+  <link th:href="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css}" rel="stylesheet" />
+  <style>
+    html, body {
+        height: 100%;
+    }
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f0f5ff 0%, #faf4ff 100%);
+        display: flex;
+        flex-direction: column;
+    }
+    .main-content {
+        flex: 1 0 auto;
+        padding-bottom: 30px;
+    }
+    .contact-card {
+        border-radius: 22px;
+        box-shadow: 0 10px 30px rgba(53, 80, 150, 0.13), 0 1.5px 6px rgba(116, 31, 191, 0.08);
+        background: linear-gradient(120deg, #fff 60%, #f7f0ff 100%);
+        border: none;
+    }
+    .contact-method {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 0;
+        border-radius: 10px;
+        text-decoration: none !important;
+        color: #32325d !important;
+        font-weight: 500;
+        font-size: 1.11rem;
+        cursor: pointer;
+        transition: background 0.19s, transform 0.13s, box-shadow 0.13s;
+    }
+    .contact-method:hover {
+        background: #f0f4ff;
+        color: #4F46E5 !important;
+        box-shadow: 0 2px 8px rgba(80, 51, 255, 0.08);
+        transform: translateY(-1.5px) scale(1.02);
+    }
+    .contact-method svg {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: white;
+        box-shadow: 0 2px 6px rgba(190, 133, 255, 0.07);
+    }
+    .contact-label {
+        font-size: 1.08rem;
+        letter-spacing: .01em;
+    }
+    .footer {
+        flex-shrink: 0;
+    }
+    .contact-form {
+        background: #fff;
+        border-radius: 22px;
+        box-shadow: 0 8px 26px rgba(107, 70, 193, 0.13);
+    }
+    .contact-form input, .contact-form textarea {
+        border-radius: 8px;
+        border: 1px solid #e0e0f7;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+        border-color: #a084e8;
+        box-shadow: 0 0 0 0.17rem #e0d8fc;
+    }
+    .section-title {
+        background: linear-gradient(90deg,#4636e3 15%, #8d59f7 80%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800;
+        font-size: 2.1rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar (reuse from index.html) -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+  <div class="container">
+    <a th:href="@{/admission_help}" class="btn btn-outline-success me-3">Admission Help</a>
+    <a class="navbar-brand" th:href="@{/index}">DIU eduEntry</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" th:href="@{/index}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/shelter}">Find Shelter</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/admission_help}">Admission Guide</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/about}">About</a></li>
+        <li class="nav-item"><a class="nav-link active" th:href="@{/contact}">Contact</a></li>
+        <li class="nav-item">
+          <a class="btn btn-login nav-link px-3" th:href="@{/signin}">Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-signup nav-link px-3" th:href="@{/signup}">Sign Up</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Contact Section -->
+<div class="main-content">
+  <section class="py-5">
+    <div class="container">
+      <div class="row justify-content-center mb-5">
+        <div class="col-md-9 text-center">
+          <h2 class="section-title mb-3">Contact Us</h2>
+          <p class="text-muted fw-semibold">Have a question, suggestion, or need help? Fill out the form below or reach out directly using any of the following options.</p>
+        </div>
+      </div>
+      <div class="row justify-content-center align-items-stretch g-4">
+        <!-- Contact Form -->
+        <div class="col-md-6 mb-4">
+          <div class="contact-form p-4 shadow-sm h-100">
+            <form>
+              <div class="mb-3">
+                <label for="name" class="form-label">Your Name</label>
+                <input type="text" class="form-control" id="name" placeholder="Enter your name" required />
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Your Email</label>
+                <input type="email" class="form-control" id="email" placeholder="Enter your email" required />
+              </div>
+              <div class="mb-3">
+                <label for="message" class="form-label">Message</label>
+                <textarea class="form-control" id="message" rows="5" placeholder="Type your message here..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Send Message</button>
+            </form>
+          </div>
+        </div>
+        <!-- Contact Methods -->
+        <div class="col-md-5">
+          <div class="contact-card p-4 h-100">
+            <h5 class="mb-3 fw-semibold" style="color: #7856ff;">Other Ways to Contact</h5>
+            <a class="contact-method" href="mailto:rahat@diueduentry.com" target="_blank">
+              <!-- Colorful Email Icon -->
+              <svg viewBox="0 0 24 24">
+                <rect width="24" height="24" rx="6" fill="#ffb300"/>
+                <path d="M7 9l5 4 5-4" stroke="#fff" stroke-width="1.7" fill="none"/>
+                <rect x="4.5" y="7" width="15" height="10" rx="2.5" stroke="#fff" stroke-width="1.5" fill="none"/>
+              </svg>
+              <span class="contact-label">rahat@diueduentry.com</span>
+            </a>
+            <a class="contact-method" href="tel:+8801766056683">
+              <!-- Colorful Phone Icon -->
+              <svg viewBox="0 0 24 24">
+                <rect width="24" height="24" rx="6" fill="#6ee7b7"/>
+                <path d="M7.5 4.5l1.5 5a2 2 0 0 1-.6 2.1l-2 2a15.3 15.3 0 0 0 6.5 6.5l2-2a2 2 0 0 1 2.1-.6l5 1.5a1 1 0 0 1 .7 1v3a1 1 0 0 1-1 1c-9.4 0-17-7.6-17-17a1 1 0 0 1 1-1h3a1 1 0 0 1 1 .7z" stroke="#fff" stroke-width="1.5" fill="none"/>
+              </svg>
+              <span class="contact-label">+880 1766 056683</span>
+            </a>
+            <a class="contact-method" href="https://www.facebook.com/share/16zFEUrwk6/" target="_blank">
+              <!-- Colorful Facebook Icon -->
+              <svg viewBox="0 0 24 24">
+                <rect width="24" height="24" rx="6" fill="#1877f3"/>
+                <path d="M15.8 8.6h-2V7.1c0-.4.3-.5.5-.5h1.4V4.2l-1.7-.1c-2 0-2.5 1.5-2.5 2.5v1.9h-1.4v2.1h1.4V19h2.5v-6.3h1.7l.3-2.1z" fill="#fff"/>
+              </svg>
+              <span class="contact-label">Facebook</span>
+            </a>
+            <a class="contact-method" href="#" target="_blank">
+              <!-- Colorful Twitter Icon -->
+              <svg viewBox="0 0 24 24">
+                <rect width="24" height="24" rx="6" fill="#1da1f2"/>
+                <path d="M18.94 8.12c.01.15.01.3.01.46 0 4.68-3.56 10.08-10.08 10.08-2 0-3.87-.59-5.45-1.61.28.03.56.05.85.05 1.66 0 3.18-.57 4.39-1.53-1.55-.03-2.86-1.05-3.32-2.46.22.04.45.07.69.07.33 0 .65-.04.95-.13-1.62-.33-2.85-1.76-2.85-3.49v-.04c.48.27 1.04.44 1.62.46a3.52 3.52 0 0 1-1.56-2.93c0-.65.18-1.26.49-1.78a10.06 10.06 0 0 0 7.31 3.71c-.06-.26-.09-.54-.09-.81 0-1.98 1.61-3.59 3.59-3.59 1.03 0 1.96.44 2.62 1.15a7.13 7.13 0 0 0 2.28-.87 3.59 3.59 0 0 1-1.58 1.98 7.17 7.17 0 0 0 2.06-.57 7.7 7.7 0 0 1-1.8 1.87z" fill="#fff"/>
+              </svg>
+              <span class="contact-label">Twitter</span>
+            </a>
+            <a class="contact-method" href="#" target="_blank">
+              <!-- Colorful Instagram Icon -->
+              <svg viewBox="0 0 24 24">
+                <defs>
+                  <radialGradient id="ig-gradient" cx="50%" cy="50%" r="80%">
+                    <stop offset="0%" stop-color="#fd5"/>
+                    <stop offset="60%" stop-color="#ff543e"/>
+                    <stop offset="100%" stop-color="#c837ab"/>
+                  </radialGradient>
+                </defs>
+                <rect width="24" height="24" rx="6" fill="url(#ig-gradient)"/>
+                <circle cx="12" cy="12" r="4.2" stroke="#fff" stroke-width="1.5" fill="none"/>
+                <circle cx="18" cy="6" r="1" fill="#fff"/>
+              </svg>
+              <span class="contact-label">Instagram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Footer -->
+<footer class="footer bg-dark text-white pt-4 pb-3 mt-2">
+  <div class="container">
+    <div class="text-center">
+      &copy; 2025 DIU eduEntry. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script th:src="@{/js/script.js}"></script>
+<script th:src="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

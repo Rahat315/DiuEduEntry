@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>DIU eduEntry - Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link th:href="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css}" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f2f4f8;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #eafbee;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            color: #28a745 !important;
+        }
+        .nav-link {
+            color: #28a745 !important;
+            font-weight: 500;
+        }
+        .nav-link.active {
+            border-bottom: 2px solid #28a745;
+        }
+
+        .btn-login, .btn-signup, .btn-admin {
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 8px 16px;
+            margin-left: 4px;
+            transition: 0.3s ease;
+            color: white !important;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-login { background-color: #27ae60; border: 1.5px solid #27ae60; }
+        .btn-login:hover { background-color: #1e8449; border-color: #1e8449; }
+        .btn-signup { background-color: #1a3c5e; border: 1.5px solid #1a3c5e; }
+        .btn-signup:hover { background-color: #163353; border-color: #163353; }
+        .btn-admin { background-color: #e67e22; border: 1.5px solid #e67e22; }
+        .btn-admin:hover { background-color: #ba6518; border-color: #ba6518; }
+
+        /* Promotional Banner */
+        .promo-banner {
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f, #4ecdc4);
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .promo-banner::before {
+            content: '🎉';
+            font-size: 2rem;
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: bounce 1.5s infinite;
+        }
+
+        .promo-banner::after {
+            content: '🎓';
+            font-size: 2rem;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: bounce 1.5s infinite reverse;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(-50%); }
+            40% { transform: translateY(-60%); }
+            60% { transform: translateY(-40%); }
+        }
+
+        .promo-text {
+            color: #fff;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin: 0;
+            padding: 0 60px;
+            line-height: 1.3;
+        }
+
+        .promo-highlight {
+            color: #ffff00;
+            font-size: 2rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .user-dropdown {
+            position: relative;
+        }
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #28a745;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s ease;
+        }
+        .user-avatar:hover {
+            background-color: #1e7e34;
+        }
+        .dropdown-menu {
+            min-width: 200px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: none;
+            border-radius: 10px;
+            margin-top: 8px;
+        }
+        .dropdown-header {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #28a745;
+            border-radius: 10px 10px 0 0;
+        }
+        .dropdown-item {
+            padding: 10px 16px;
+            transition: 0.3s ease;
+        }
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #d7f0ff, #f0fcff); /* soft, light colors */
+            color: #1a3c5e;
+            padding: 120px 0;
+            text-align: center;
+            border-radius: 0 0 50px 50px;
+        }
+        .hero-section h1 { font-size: 3rem; font-weight: bold; }
+        .hero-section p { font-size: 1.3rem; margin-bottom: 30px; color: #555; }
+
+        .search-form {
+            background: rgba(255,255,255,0.95);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Shelter Cards */
+        .shelter-card {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: linear-gradient(135deg, #ffffff, #f0f9ff);
+            position: relative;
+        }
+        .shelter-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+        }
+        .shelter-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+        .shelter-card h5 {
+            color: #1a3c5e;
+            font-weight: bold;
+        }
+        .shelter-card h6 {
+            color: #27ae60;
+            font-weight: 500;
+        }
+        .shelter-card p {
+            color: #555;
+        }
+        .shelter-card .btn-book {
+            background-color: #e67e22;
+            border: 1px solid #e67e22;
+            color: white;
+            font-weight: 600;
+            border-radius: 6px;
+            padding: 6px 14px;
+            transition: 0.3s ease;
+        }
+        .shelter-card .btn-book:hover {
+            background-color: #ba6518;
+            border-color: #ba6518;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a3c5e;
+            color: #ffd700;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+        footer a {
+            color: #ffd700;
+            text-decoration: none;
+            margin: 0 6px;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/index}">DIU eduEntry</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav align-items-center">
+                <li class="nav-item"><a class="nav-link active" th:href="@{/index}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/shelter}">Find Shelter</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/admission_help}">Admission Help</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/about}">About</a></li>
+
+                <!-- Show when NOT authenticated -->
+                <div sec:authorize="!isAuthenticated()" class="d-flex align-items-center">
+                    <a class="btn btn-login me-2" th:href="@{/login}">Login</a>
+                    <a class="btn btn-signup me-2" th:href="@{/signup}">Sign Up</a>
+                    <a class="btn btn-admin" th:href="@{/admin}">Admin Panel</a>
+                </div>
+
+                <!-- Show when authenticated -->
+                <li sec:authorize="isAuthenticated()" class="nav-item dropdown">
+                    <div class="user-dropdown">
+                        <div class="user-avatar" data-bs-toggle="dropdown" aria-expanded="false"
+                             th:text="${#strings.substring(#authentication.name, 0, 1).toUpperCase()}">
+                            U
+                        </div>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header"
+                                    th:text="${#authentication.principal.fullName}">User Name</h6></li>
+                            <li><small class="dropdown-item-text text-muted"
+                                       th:text="${#authentication.name}">user@email.com</small></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" th:href="@{/profile}">
+                                <i class="bi bi-person"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form th:action="@{/logout}" method="post" class="d-inline">
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="bi bi-box-arrow-right"></i> Logout
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <h1>Welcome to DIU eduEntry</h1>
+        <p>Find safe accommodations near DIU and access helpful admission guidance.</p>
+
+        <!-- PROMOTIONAL BANNER -->
+        <div class="promo-banner">
+            <p class="promo-text">
+                <span class="promo-highlight">20% Discount</span> for Daffodil Students!<br>
+                <strong>Hurry up and grab the opportunity!</strong>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Shelter Cards Section -->
+<section th:if="${shelters != null}" class="py-5">
+    <div class="container">
+        <h3 class="mb-4 text-center fw-bold text-success" th:text="${searchLocation != null ? 'Available Shelters in ' + searchLocation : 'Available Shelters'}">Available Shelters</h3>
+        <div th:if="${#lists.isEmpty(shelters)}" class="text-center text-danger mb-3">
+            No shelters found.
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <div class="col" th:each="shelter : ${shelters}">
+                <div class="card shelter-card h-100 shadow-sm">
+                    <img th:src="${shelter.photoUrl != null && !shelter.photoUrl.isEmpty()} ? @{${shelter.photoUrl}} : @{/images/placeholder.png}"
+                         class="card-img-top"
+                         alt="Shelter Photo">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title" th:text="${shelter.name}">Shelter Name</h5>
+                        <h6 class="card-subtitle mb-2" th:text="${shelter.location}">Location</h6>
+                        <p class="card-text" th:text="${shelter.description}">Description</p>
+                        <p class="mb-1"><strong>Available from:</strong> <span th:text="${shelter.availableDate}">yyyy-mm-dd</span></p>
+                        <p><strong>Rent:</strong> <span th:text="${shelter.rent}">500</span> BDT</p>
+                        <a th:href="@{'/booking/' + ${shelter.id}}" class="btn btn-book mt-auto">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container text-center">
+        <p>Contact us: rahatalasif321@gmail.com | +880 1766 056683</p>
+        <p>
+            Follow us:
+            <a href="#">Facebook</a> |
+            <a href="#">WhatsApp</a>
+        </p>
+        <p>&copy; 2025 DIU eduEntry. All rights reserved.</p>
+    </div>
+</footer>
+
+<script th:src="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

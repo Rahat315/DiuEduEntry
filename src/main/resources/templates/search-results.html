@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Search Results - DIU eduEntry</title>
+  <link th:href="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css}" rel="stylesheet" />
+  <style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #f2f4f8;
+    }
+
+    /* Navbar */
+    .navbar {
+        background-color: #eafbee;
+    }
+    .navbar-brand {
+        font-weight: bold;
+        color: #28a745 !important;
+    }
+    .nav-link {
+        color: #28a745 !important;
+        font-weight: 500;
+    }
+    .nav-link.active {
+        border-bottom: 2px solid #28a745;
+    }
+
+    .btn-login, .btn-signup, .btn-admin {
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 6px 14px;
+        margin-left: 8px;
+        transition: 0.3s ease;
+        color: white !important;
+    }
+    .btn-login { background-color: #27ae60; border: 1.5px solid #27ae60; }
+    .btn-login:hover { background-color: #1e8449; border-color: #1e8449; }
+    .btn-signup { background-color: #1a3c5e; border: 1.5px solid #1a3c5e; }
+    .btn-signup:hover { background-color: #163353; border-color: #163353; }
+    .btn-admin { background-color: #e67e22; border: 1.5px solid #e67e22; }
+    .btn-admin:hover { background-color: #ba6518; border-color: #ba6518; }
+
+    /* Hero Section */
+    .search-header {
+        background: linear-gradient(135deg, #d7f0ff, #f0fcff);
+        color: #1a3c5e;
+        padding: 60px 0 40px 0;
+        text-align: center;
+        border-radius: 0 0 30px 30px;
+    }
+    .search-header h1 {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+    .search-info {
+        background: rgba(255,255,255,0.9);
+        padding: 15px 25px;
+        border-radius: 10px;
+        display: inline-block;
+        font-size: 1.1rem;
+        color: #1a3c5e;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    /* Shelter Cards */
+    .shelter-card {
+        border-radius: 15px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: linear-gradient(135deg, #ffffff, #f0f9ff);
+        position: relative;
+        height: 100%;
+    }
+    .shelter-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+    }
+    .shelter-card img {
+        height: 200px;
+        object-fit: cover;
+        width: 100%;
+    }
+    .shelter-card h5 {
+        color: #1a3c5e;
+        font-weight: bold;
+    }
+    .shelter-card h6 {
+        color: #27ae60;
+        font-weight: 500;
+    }
+    .shelter-card p {
+        color: #555;
+    }
+    .shelter-card .btn-book {
+        background-color: #e67e22;
+        border: 1px solid #e67e22;
+        color: white;
+        font-weight: 600;
+        border-radius: 6px;
+        padding: 8px 16px;
+        transition: 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .shelter-card .btn-book:hover {
+        background-color: #ba6518;
+        border-color: #ba6518;
+        color: white;
+    }
+
+    /* No Results */
+    .no-results {
+        background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+        border: 2px solid #f39c12;
+        border-radius: 15px;
+        padding: 40px;
+        text-align: center;
+        margin: 40px 0;
+    }
+    .no-results h3 {
+        color: #d68910;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+    .no-results p {
+        color: #856404;
+        font-size: 1.1rem;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+        text-align: center;
+        margin: 40px 0;
+    }
+    .btn-back {
+        background-color: #6c757d;
+        border: 1px solid #6c757d;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        margin: 0 10px;
+        font-weight: 600;
+        transition: 0.3s ease;
+    }
+    .btn-back:hover {
+        background-color: #5a6268;
+        border-color: #5a6268;
+        color: white;
+    }
+    .btn-new-search {
+        background-color: #17a2b8;
+        border: 1px solid #17a2b8;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        margin: 0 10px;
+        font-weight: 600;
+        transition: 0.3s ease;
+    }
+    .btn-new-search:hover {
+        background-color: #138496;
+        border-color: #138496;
+        color: white;
+    }
+
+    /* Footer */
+    footer {
+        background: #1a3c5e;
+        color: #ffd700;
+        padding: 40px 0;
+        text-align: center;
+        margin-top: 40px;
+    }
+    footer a {
+        color: #ffd700;
+        text-decoration: none;
+        margin: 0 6px;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    /* Results Count */
+    .results-count {
+        background: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" th:href="@{/index}">DIU eduEntry</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/index}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" th:href="@{/shelter}">Find Shelter</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/admission_help}">Admission Help</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/about}">About</a>
+        </li>
+        <li class="nav-item"><a class="btn btn-login nav-link px-3" th:href="@{/signin}">Login</a></li>
+        <li class="nav-item"><a class="btn btn-signup nav-link px-3" th:href="@{/signup}">Sign Up</a></li>
+        <li class="nav-item"><a class="btn btn-admin nav-link px-3" th:href="@{/admin}">Admin Panel</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Search Results Header -->
+<section class="search-header">
+  <div class="container">
+    <h1>Search Results</h1>
+    <div class="search-info">
+      <strong th:text="${location}"></strong> •
+      <span th:text="${#temporals.format(checkIn, 'dd/MM/yyyy')}"></span> •
+      Budget ≤ <span th:text="${budget}"></span> BDT
+    </div>
+  </div>
+</section>
+
+<!-- Results Section -->
+<section class="py-5">
+  <div class="container">
+    <!-- Results Count (shown only when shelters found) -->
+    <div th:if="${!#lists.isEmpty(shelters)}" class="results-count">
+      <i class="fas fa-check-circle"></i>
+      Found <span th:text="${#lists.size(shelters)}"></span> shelter(s) matching your search criteria
+    </div>
+
+    <!-- No Results Message -->
+    <div th:if="${#lists.isEmpty(shelters)}" class="no-results">
+      <h3>🏠 No Shelters Found</h3>
+      <p>Sorry, we couldn't find any shelters matching your search criteria.</p>
+      <p><strong>Try adjusting:</strong> Location, Date, or Budget to find more options.</p>
+    </div>
+
+    <!-- Shelter Cards -->
+    <div th:if="${!#lists.isEmpty(shelters)}" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <div class="col" th:each="shelter : ${shelters}">
+        <div class="card shelter-card shadow-sm">
+          <img th:if="${shelter.photoUrl != null}" th:src="@{${shelter.photoUrl}}" class="card-img-top" alt="Shelter Photo">
+          <div th:if="${shelter.photoUrl == null}" class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+            <span class="text-muted">📷 No Photo Available</span>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title" th:text="${shelter.name}">Shelter Name</h5>
+            <h6 class="card-subtitle mb-2" th:text="${shelter.location}">Location</h6>
+            <p class="card-text" th:text="${shelter.description}">Description</p>
+            <div class="row mb-3">
+              <div class="col-6">
+                <small class="text-muted">Available from:</small><br>
+                <strong th:text="${#temporals.format(shelter.availableDate, 'dd/MM/yyyy')}">yyyy-mm-dd</strong>
+              </div>
+              <div class="col-6 text-end">
+                <small class="text-muted">Monthly Rent:</small><br>
+                <strong class="text-success" style="font-size: 1.2rem;" th:text="${shelter.rent} + ' BDT'">500 BDT</strong>
+              </div>
+            </div>
+
+            <!-- Book Now Button with Authentication Check -->
+            <div sec:authorize="isAuthenticated()">
+              <a th:href="@{'/booking/' + ${shelter.id}}" class="btn btn-book mt-auto w-100">
+                📅 Book Now
+              </a>
+            </div>
+            <div sec:authorize="!isAuthenticated()">
+              <a th:href="@{/signin(redirect='/booking/' + ${shelter.id})}" class="btn btn-book mt-auto w-100">
+                🔐 Login to Book
+              </a>
+            </div>
+            <!-- Fallback for when Spring Security is not configured -->
+            <div th:if="${session.user != null}">
+              <a th:href="@{'/booking/' + ${shelter.id}}" class="btn btn-book mt-auto w-100">
+                📅 Book Now
+              </a>
+            </div>
+            <div th:if="${session.user == null}">
+              <a th:href="@{/signin(redirect='/booking/' + ${shelter.id})}" class="btn btn-book mt-auto w-100">
+                🔐 Login to Book
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <a th:href="@{/shelter}" class="btn-new-search">🔍 New Search</a>
+      <a th:href="@{/index}" class="btn-back">🏠 Back to Home</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container text-center">
+    <p>Contact us: rahatalasif321@gmail.com | +880 1766 056683</p>
+    <p>Follow us: <a href="#">Facebook</a> | <a href="#">WhatsApp</a></p>
+    <p>&copy; 2025 DIU eduEntry. All rights reserved.</p>
+  </div>
+</footer>
+
+<script th:src="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

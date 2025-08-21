@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Panel - DIU eduEntry</title>
+  <link th:href="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css}" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+  <style>
+    body {
+        background: linear-gradient(120deg, #f6fff8 0%, #e5fbee 100%);
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Navbar */
+    .navbar {
+        background-color: #eafbee;
+    }
+    .navbar-brand {
+        font-weight: bold;
+        color: #28a745 !important;
+    }
+    .nav-link {
+        color: #28a745 !important;
+        font-weight: 500;
+    }
+    .nav-link.active {
+        border-bottom: 2px solid #28a745;
+    }
+
+    .btn-login, .btn-signup, .btn-admin {
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 8px 16px;
+        margin-left: 4px;
+        transition: 0.3s ease;
+        color: white !important;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .btn-login { background-color: #27ae60; border: 1.5px solid #27ae60; }
+    .btn-login:hover { background-color: #1e8449; border-color: #1e8449; }
+    .btn-signup { background-color: #1a3c5e; border: 1.5px solid #1a3c5e; }
+    .btn-signup:hover { background-color: #163353; border-color: #163353; }
+    .btn-admin { background-color: #e67e22; border: 1.5px solid #e67e22; }
+    .btn-admin:hover { background-color: #ba6518; border-color: #ba6518; }
+
+    .user-dropdown {
+        position: relative;
+    }
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+        background-color: #28a745;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s ease;
+    }
+    .user-avatar:hover {
+        background-color: #1e7e34;
+    }
+    .dropdown-menu {
+        min-width: 200px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border: none;
+        border-radius: 10px;
+        margin-top: 8px;
+    }
+    .dropdown-header {
+        background-color: #f8f9fa;
+        font-weight: bold;
+        color: #28a745;
+        border-radius: 10px 10px 0 0;
+    }
+    .dropdown-item {
+        padding: 10px 16px;
+        transition: 0.3s ease;
+    }
+    .dropdown-item:hover {
+        background-color: #f8f9fa;
+    }
+
+    /* Admin Panel Styles */
+    .admin-dashboard-card {
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 2.3rem;
+        box-shadow: 0 8px 36px rgba(33, 204, 119, 0.13), 0 1.5px 6px rgba(33, 136, 60, 0.10);
+        padding: 2.8rem 2.6rem 2.1rem 2.6rem;
+        margin: 3.5rem auto 2.5rem auto;
+        max-width: 900px;
+    }
+    .admin-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 1.7rem;
+    }
+    .admin-header-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: #33cc77;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .admin-header-icon svg {
+        width: 2em;
+        height: 2em;
+        fill: #fff;
+    }
+    .admin-title {
+        font-size: 2.15rem;
+        font-weight: 800;
+        color: #18883c;
+        letter-spacing: .01em;
+    }
+    .admin-info-table {
+        margin: 0 auto 2.2rem auto;
+        width: 100%;
+        background: #fafcfb;
+        border-radius: 1.1rem;
+        box-shadow: 0 0 4px #d0f6e6;
+    }
+    .admin-info-table th, .admin-info-table td {
+        padding: 1.1rem 1.2rem;
+        font-size: 1.11rem;
+    }
+    .admin-info-table th {
+        background: #c8f7e5;
+        color: #18883c;
+        letter-spacing: .03em;
+        font-weight: 600;
+    }
+    .admin-info-table tr:not(:last-child) td {
+        border-bottom: 1px solid #e9f7ef;
+    }
+    .dashboard-cards-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: center;
+        margin-top: 2.5rem;
+    }
+    .dashboard-card {
+        background: #f8fff8;
+        border-radius: 1.1rem;
+        box-shadow: 0 2px 12px #a8e9c73b;
+        padding: 2.1rem 1.7rem 1.5rem 1.7rem;
+        flex: 1 1 220px;
+        max-width: 250px;
+        min-width: 200px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: box-shadow 0.2s, transform 0.2s;
+        cursor: pointer;
+        text-decoration: none;
+        color: #18883c;
+    }
+    .dashboard-card:hover {
+        box-shadow: 0 8px 32px #33cc7740;
+        transform: translateY(-6px) scale(1.03);
+        background: #e8fbee;
+        color: #17a653;
+        text-decoration: none;
+    }
+    .dashboard-card-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.7rem;
+    }
+    .dashboard-card-title {
+        font-size: 1.16rem;
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+        color: #18883c;
+    }
+    .dashboard-card-desc {
+        font-size: 0.97rem;
+        text-align: center;
+        color: #398b5c;
+    }
+    .panel-divider {
+        height: 2px;
+        background: linear-gradient(90deg, #33cc77 40%, #eafbee 100%);
+        border: none;
+        margin: 1.5rem 0;
+    }
+
+    /* Footer */
+    .footer {
+        background: #1a3c5e;
+        color: #ffd700;
+        padding: 40px 0;
+        text-align: center;
+        margin-top: 40px;
+    }
+    .footer a {
+        color: #ffd700;
+        text-decoration: none;
+        margin: 0 6px;
+    }
+    .footer a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 1000px) {
+        .dashboard-cards-container { gap: 1.2rem; }
+        .dashboard-card { max-width: 200px; min-width: 150px; }
+    }
+    @media (max-width: 800px) {
+        .admin-dashboard-card { padding: 1.2rem .25rem; max-width: 98vw;}
+        .admin-header { flex-direction: column; gap: 8px; align-items: flex-start;}
+        .dashboard-cards-container { flex-direction: column; gap: 1.3rem;}
+        .dashboard-card { max-width: 98vw; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" th:href="@{/index}">DIU eduEntry</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item"><a class="nav-link" th:href="@{/index}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/shelter}">Find Shelter</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/admission_help}">Admission Help</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/about}">About</a></li>
+
+        <!-- Show when NOT authenticated -->
+        <div sec:authorize="!isAuthenticated()" class="d-flex align-items-center">
+          <a class="btn btn-login me-2" th:href="@{/login}">Login</a>
+          <a class="btn btn-signup me-2" th:href="@{/signup}">Sign Up</a>
+          <a class="btn btn-admin active" th:href="@{/admin}">Admin Panel</a>
+        </div>
+
+        <!-- Show when authenticated -->
+        <li sec:authorize="isAuthenticated()" class="nav-item dropdown">
+          <div class="user-dropdown">
+            <div class="user-avatar" data-bs-toggle="dropdown" aria-expanded="false"
+                 th:text="${#strings.substring(#authentication.name, 0, 1).toUpperCase()}">
+              A
+            </div>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><h6 class="dropdown-header"
+                      th:text="${#authentication.principal.fullName}">Admin Name</h6></li>
+              <li><small class="dropdown-item-text text-muted"
+                         th:text="${#authentication.name}">admin@email.com</small></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" th:href="@{/profile}">
+                <i class="bi bi-person"></i> Profile
+              </a></li>
+              <li><a class="dropdown-item" th:href="@{/admin}">
+                <i class="bi bi-gear"></i> Admin Panel
+              </a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <form th:action="@{/logout}" method="post" class="d-inline">
+                  <button type="submit" class="dropdown-item text-danger">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                  </button>
+                </form>
+              </li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Admin Dashboard Content -->
+<div class="admin-dashboard-card shadow-lg">
+  <div class="admin-header">
+    <div class="admin-header-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#fff">
+        <path d="M12 2c-.41 0-.8.25-.95.64l-8 19A1 1 0 0 0 4 23h16a1 1 0 0 0 .95-1.36l-8-19A1 1 0 0 0 12 2zm0 3.3l6.36 15.7H5.64L12 5.3zM12 8c-1.1 0-2 .9-2 2a2 2 0 1 0 4 0c0-1.1-.9-2-2-2zm0 10c-2.21 0-4-1.79-4-4h2a2 2 0 0 0 4 0h2c0 2.21-1.79 4-4 4z"/>
+      </svg>
+    </div>
+    <div>
+      <div class="admin-title mb-0">Admin Panel</div>
+      <!-- Updated to use user object for consistency -->
+      <div style="color:#18883c;font-weight:500;font-size:1.1rem;">Welcome, <span th:text="${user.fullName != null ? user.fullName : 'Admin'}">Admin</span></div>
+    </div>
+  </div>
+  <hr class="panel-divider"/>
+  <table class="admin-info-table table table-borderless">
+    <tbody>
+    <tr>
+      <th scope="row">Admin ID</th>
+      <td th:text="${user.id != null ? user.id : 'N/A'}">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Username</th>
+      <td th:text="${user.fullName != null ? user.fullName : 'admin'}">admin</td>
+    </tr>
+    <tr>
+      <th scope="row">Email</th>
+      <td th:text="${user.email != null ? user.email : 'admin@email.com'}">admin@email.com</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <!-- Dashboard Cards -->
+  <div class="dashboard-cards-container">
+    <a class="dashboard-card" th:href="@{/admin/users}">
+      <div class="dashboard-card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="38" height="38" fill="#33cc77">
+          <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05C15.59 13.36 17 14.28 17 15.5V19h7v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+        </svg>
+      </div>
+      <div class="dashboard-card-title">Manage Users</div>
+      <div class="dashboard-card-desc">View, edit, or remove user accounts</div>
+    </a>
+    <a class="dashboard-card" th:href="@{/admin/shelters}">
+      <div class="dashboard-card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" height="38" width="38" viewBox="0 0 24 24" fill="#33cc77">
+          <path d="M12 3l9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10l9-7zm0 2.18L5 9.5V20h14V9.5l-7-4.32zM8 17v-5h2v5h4v-5h2v5h2v-8.47l-7-4.32-7 4.32V17h2z"/>
+        </svg>
+      </div>
+      <div class="dashboard-card-title">View Shelters</div>
+      <div class="dashboard-card-desc">Browse and manage listed shelters</div>
+    </a>
+    <a class="dashboard-card" th:href="@{/admin/add-shelter}">
+      <div class="dashboard-card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" height="38" width="38" viewBox="0 0 24 24" fill="#33cc77">
+          <path d="M12 3l9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10l9-7zm1 14h-2v-2H9v-2h2v-2h2v2h2v2h-2v2zm-1-12.74L4.4 9H19.6L12 4.26z"/>
+        </svg>
+      </div>
+      <div class="dashboard-card-title">Add Shelter</div>
+      <div class="dashboard-card-desc">Add a new shelter listing to the platform</div>
+    </a>
+    <a class="dashboard-card" th:href="@{/admin/settings}">
+      <div class="dashboard-card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" fill="#33cc77" viewBox="0 0 24 24">
+          <path d="M19.14 12.94l1.43-1.43c0.36-0.36 0.36-0.94 0-1.3l-1.43-1.43c0.09-0.31 0.14-0.64 0.14-0.98s-0.05-0.67-0.14-0.98l1.43-1.43c0.36-0.36 0.36-0.94 0-1.3l-1.43-1.43c-0.36-0.36-0.94-0.36-1.3 0l-1.43 1.43c-0.31-0.09-0.64-0.14-0.98-0.14s-0.67 0.05-0.98 0.14L9.3 3.3c-0.36-0.36-0.94-0.36-1.3 0L6.57 4.73c-0.36 0.36-0.36 0.94 0 1.3l1.43 1.43C7.91 7.77 7.86 8.09 7.86 8.43s0.05 0.67 0.14 0.98L6.57 10.84c-0.36 0.36-0.36 0.94 0 1.3l1.43 1.43c-0.09 0.31-0.14 0.64-0.14 0.98s0.05 0.67 0.14 0.98l-1.43 1.43c-0.36 0.36-0.36 0.94 0 1.3l1.43 1.43c0.36 0.36 0.94 0.36 1.3 0l1.43-1.43c0.31 0.09 0.64 0.14 0.98 0.14s0.67-0.05 0.98-0.14l1.43 1.43c0.36 0.36 0.94 0.36 1.3 0l1.43-1.43c0.36-0.36 0.36-0.94 0-1.3l-1.43-1.43c0.09-0.31 0.14-0.64 0.14-0.98s-0.05-0.67-0.14-0.98zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5S13.93 15.5 12 15.5z"/>
+        </svg>
+      </div>
+      <div class="dashboard-card-title">Settings</div>
+      <div class="dashboard-card-desc">Manage admin account and platform preferences</div>
+    </a>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container text-center">
+    <p>Contact us: rahatalasif321@gmail.com | +880 1766 056683</p>
+    <p>
+      Follow us:
+      <a href="#">Facebook</a> |
+      <a href="#">WhatsApp</a>
+    </p>
+    <p>&copy; 2025 DIU eduEntry. All rights reserved.</p>
+  </div>
+</footer>
+
+<script th:src="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
